@@ -13,10 +13,6 @@ tcp-concurrent: true
 keep-alive-idle: 600
 keep-alive-interval: 15
 disable-keep-alive: false
-sniffer:
-    enable: false
-    sniff: { HTTP: { ports: [], override-destination: true }, TLS: { ports: [443, 8443] }, QUIC: { ports: [443, 8443] } }
-    skip-domain: [+.baidu.com]
 tun:
     enable: true
     stack: mixed
