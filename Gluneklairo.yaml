@@ -119,13 +119,6 @@ proxy-groups:
     timeout: 5000
 
 rule-providers:
-  reject_non_ip_no_drop:
-    type: http
-    behavior: classical
-    format: text
-    interval: 86400
-    url: https://ruleset.skk.moe/Clash/non_ip/reject-no-drop.txt
-    path: ./sukkaw_ruleset/reject_non_ip_no_drop.txt
   reject_non_ip_drop:
     type: http
     behavior: classical
@@ -133,13 +126,6 @@ rule-providers:
     interval: 86400
     url: https://ruleset.skk.moe/Clash/non_ip/reject-drop.txt
     path: ./sukkaw_ruleset/reject_non_ip_drop.txt
-  reject_non_ip:
-    type: http
-    behavior: classical
-    format: text
-    interval: 86400
-    url: https://ruleset.skk.moe/Clash/non_ip/reject.txt
-    path: ./sukkaw_ruleset/reject_non_ip.txt
   reject_domainset:
     type: http
     behavior: domain
@@ -154,13 +140,20 @@ rule-providers:
     interval: 86400
     url: https://ruleset.skk.moe/Clash/domainset/reject_extra.txt
     path: ./sukkaw_ruleset/reject_domainset_extra.txt
-  reject_ip:
+  reject_non_ip:
     type: http
     behavior: classical
     format: text
     interval: 86400
-    url: https://ruleset.skk.moe/Clash/ip/reject.txt
-    path: ./sukkaw_ruleset/reject_ip.txt
+    url: https://ruleset.skk.moe/Clash/non_ip/reject.txt
+    path: ./sukkaw_ruleset/reject_non_ip.txt
+  reject_non_ip_no_drop:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://ruleset.skk.moe/Clash/non_ip/reject-no-drop.txt
+    path: ./sukkaw_ruleset/reject_non_ip_no_drop.txt
   cdn_domainset:
     type: http
     behavior: domain
@@ -217,13 +210,6 @@ rule-providers:
     interval: 86400
     url: https://ruleset.skk.moe/Clash/non_ip/domestic.txt
     path: ./sukkaw_ruleset/domestic_non_ip.txt
-  domestic_ip:
-    type: http
-    behavior: classical
-    format: text
-    interval: 86400
-    url: https://ruleset.skk.moe/Clash/ip/domestic.txt
-    path: ./sukkaw_ruleset/domestic_ip.txt
   direct_non_ip:
     type: http
     behavior: classical
@@ -238,6 +224,20 @@ rule-providers:
     interval: 86400
     url: https://ruleset.skk.moe/Clash/non_ip/global.txt
     path: ./sukkaw_ruleset/global_non_ip.txt
+  reject_ip:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://ruleset.skk.moe/Clash/ip/reject.txt
+    path: ./sukkaw_ruleset/reject_ip.txt
+  domestic_ip:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://ruleset.skk.moe/Clash/ip/domestic.txt
+    path: ./sukkaw_ruleset/domestic_ip.txt
   china_ip:
     type: http
     behavior: ipcidr
@@ -259,7 +259,6 @@ rules:
   - RULE-SET,reject_extra_domainset,REJECT
   - RULE-SET,reject_non_ip,REJECT
   - RULE-SET,reject_non_ip_no_drop,REJECT
-  - RULE-SET,reject_ip,REJECT
   - RULE-SET,cdn_domainset,PROXY
   - RULE-SET,cdn_non_ip,PROXY
   - RULE-SET,apple_cdn,DIRECT
@@ -268,11 +267,9 @@ rules:
   - RULE-SET,microsoft_cdn_non_ip,DIRECT
   - RULE-SET,microsoft_non_ip,PROXY
   - RULE-SET,domestic_non_ip,DIRECT
-  - RULE-SET,domestic_ip,DIRECT
   - RULE-SET,direct_non_ip,DIRECT
   - RULE-SET,global_non_ip,PROXY
-  - RULE-SET,china_ip,DIRECT
-  - RULE-SET,china_ip_ipv6,DIRECT
+  - RULE-SET,reject_ip,REJECT
   - DOMAIN-SUFFIX,local,DIRECT
   - IP-CIDR,0.0.0.0/8,DIRECT,no-resolve
   - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
@@ -285,5 +282,8 @@ rules:
   - IP-CIDR6,::1/128,DIRECT,no-resolve
   - IP-CIDR6,fc00::/7,DIRECT,no-resolve
   - IP-CIDR6,fe80::/10,DIRECT,no-resolve
+  - RULE-SET,domestic_ip,DIRECT
+  - RULE-SET,china_ip,DIRECT
+  - RULE-SET,china_ip_ipv6,DIRECT
   - GEOIP,CN,DIRECT,no-resolve
   - MATCH,PROXY
