@@ -51,6 +51,8 @@ proxy-providers:
 proxy-groups:
   - name: PROXY
     type: select
+    use:
+      - Gluneklairo
     proxies:
       - USA
       - SGP
