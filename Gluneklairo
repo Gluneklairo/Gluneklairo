@@ -62,7 +62,7 @@ proxy-groups:
       - PROXIES
 
   - name: USA
-    type: url-test
+    type: fallback
     use:
       - Gluneklairo
     filter: "🇺🇸|\\bUSA?\\b|United States|美国"
@@ -72,7 +72,7 @@ proxy-groups:
     lazy: false
 
   - name: SGP
-    type: url-test
+    type: fallback
     use:
       - Gluneklairo
     filter: "🇸🇬|\\bSGP?\\b|Singapore|新加坡"
@@ -82,7 +82,7 @@ proxy-groups:
     lazy: false
 
   - name: HKG
-    type: url-test
+    type: fallback
     use:
       - Gluneklairo
     filter: "🇭🇰|\\bHKG?\\b|Hong Kong|香港"
@@ -92,7 +92,7 @@ proxy-groups:
     lazy: false
 
   - name: TWN
-    type: url-test
+    type: fallback
     use:
       - Gluneklairo
     filter: "🇹🇼|\\bTWN?\\b|Taiwan|台湾"
@@ -102,7 +102,7 @@ proxy-groups:
     lazy: false
 
   - name: JPN
-    type: url-test
+    type: fallback
     use:
       - Gluneklairo
     filter: "🇯🇵|\\bJPN?\\b|Japan|日本"
@@ -112,7 +112,7 @@ proxy-groups:
     lazy: false
 
   - name: PROXIES
-    type: url-test
+    type: fallback
     hidden: true
     use:
       - Gluneklairo
